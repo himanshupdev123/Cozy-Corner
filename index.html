@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cozy Corner · Little things. Big happiness.</title>
+<meta name="description" content="Handmade goodies, flowers, keychains and cute gifts by Ananyaa & Shamya. Find our stall at Manipal Hospital, Whitefield.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FFF6EA;--cocoa:#6B3420;--blush:#F8CFD4;--butter:#EFE9B8;--caramel:#C98B5B;--ink:#4A2415;--r:26px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Nunito,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;overflow-x:hidden}
+h1,h2,h3,.script{font-family:'Kaushan Script',cursive;color:var(--cocoa);font-weight:400}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--caramel);outline-offset:3px}
+.wrap{max-width:1080px;margin:auto;padding:0 20px}
+section{padding:80px 0}
+
+/* hero */
+.hero{min-height:100vh;display:grid;place-items:center;text-align:center;position:relative;padding:60px 20px 90px;background:radial-gradient(circle at 20% 10%,var(--blush) 0,transparent 40%),radial-gradient(circle at 85% 80%,var(--butter) 0,transparent 45%)}
+.hero h1{font-size:clamp(4.5rem,18vw,11rem);line-height:.85;letter-spacing:-2px}
+.hero h1 span{display:block;opacity:0;transform:translateY(40px) rotate(-3deg);animation:pop .9s cubic-bezier(.2,.9,.3,1.3) forwards}
+.hero h1 span:nth-child(2){animation-delay:.25s;margin-left:.6em}
+@keyframes pop{to{opacity:1;transform:none}}
+.tag{display:inline-block;background:var(--butter);padding:8px 22px;border-radius:50px;font-weight:600;margin:28px 0 8px;animation:fade 1s .8s both}
+.by{font-family:'Kaushan Script';color:var(--caramel);font-size:1.3rem;animation:fade 1s 1s both}
+@keyframes fade{from{opacity:0}}
+.btn{display:inline-block;border:0;cursor:pointer;font:800 1.05rem Nunito;background:var(--cocoa);color:#fff;padding:15px 34px;border-radius:50px;text-decoration:none;margin-top:26px;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-3px) scale(1.03);background:#8a4630}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn.alt{background:var(--blush);color:var(--cocoa);margin:0}
+.float{position:absolute;font-size:2rem;will-change:transform;pointer-events:none}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(46px) scale(.97);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.3,1)}
+.rv.in{opacity:1;transform:none}
+.rv.l{transform:translateX(-60px)}.rv.r{transform:translateX(60px)}
+.rv.l.in,.rv.r.in{transform:none}
+
+/* about / info */
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.pill{background:#fff;border:2px dashed var(--caramel);border-radius:var(--r);padding:26px;text-align:center}
+.pill h3{font-size:1.6rem;margin-bottom:6px}
+.pill:nth-child(2){background:var(--blush);border-color:#e9a2ad}
+.pill:nth-child(3){background:var(--butter);border-color:#cfc77a}
+.pill:nth-child(odd){transform:rotate(-1.2deg)}.pill:nth-child(even){transform:rotate(1.2deg)}
+.pill.rv.in:nth-child(odd){transform:rotate(-1.2deg)}.pill.rv.in:nth-child(even){transform:rotate(1.2deg)}
+
+/* menu */
+.sec-title{text-align:center;font-size:clamp(2.4rem,7vw,4rem);margin-bottom:8px}
+.sub{text-align:center;margin-bottom:44px;opacity:.8}
+.cat{margin-bottom:56px}
+.cat>h3{font-size:2rem;margin-bottom:18px;display:inline-block;background:var(--butter);padding:2px 26px;border-radius:50px}
+.cat:nth-of-type(even)>h3{background:var(--blush)}
+.cat small{display:block;margin:-6px 0 14px;opacity:.75}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px}
+.card{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 8px 24px rgba(107,52,32,.1);transition:transform .3s,box-shadow .3s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 16px 32px rgba(107,52,32,.18)}
+.card .ph{overflow:hidden;aspect-ratio:4/3;background:var(--blush)}
+.card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.card:hover img{transform:scale(1.08)}
+.card .b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1;justify-content:space-between}
+.card h4{font-size:1.05rem;line-height:1.25}
+.row{display:flex;justify-content:space-between;align-items:center}
+.price{font-weight:800;color:var(--caramel);font-size:1.15rem}
+.qty{display:flex;align-items:center;gap:4px;background:var(--cream);border-radius:50px;padding:3px}
+.qty button{width:32px;height:32px;border-radius:50%;border:0;background:var(--cocoa);color:#fff;font-size:1.1rem;cursor:pointer;transition:transform .15s}
+.qty button:active{transform:scale(.85)}
+.qty span{min-width:24px;text-align:center;font-weight:800}
+
+/* checkout */
+.checkout{background:linear-gradient(var(--cream),var(--blush) 140%)}
+.panel{background:#fff;border-radius:34px;padding:clamp(22px,4vw,44px);box-shadow:0 14px 40px rgba(107,52,32,.14);display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:34px}
+label{display:block;font-weight:800;margin:14px 0 6px}
+input,textarea{width:100%;font:inherit;padding:13px 16px;border:2px solid #efd9cf;border-radius:16px;background:var(--cream);color:var(--ink);transition:border .2s}
+input:focus,textarea:focus{outline:0;border-color:var(--caramel)}
+textarea{resize:vertical;min-height:70px}
+.hint{font-size:.88rem;opacity:.75;margin-top:6px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.btns .btn{padding:10px 18px;font-size:.92rem;margin-top:0}
+.sum{background:var(--cream);border-radius:20px;padding:18px;margin-bottom:18px}
+.sum li{list-style:none;display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed #e2c9ba;gap:10px}
+.sum .tot{font-size:1.5rem;font-weight:800;color:var(--cocoa);border:0;padding-top:12px}
+.empty{opacity:.7;text-align:center;padding:8px}
+.qr{text-align:center;background:var(--butter);border-radius:22px;padding:18px}
+.qr img{width:190px;height:190px;border-radius:14px;background:#fff;padding:8px;display:block;margin:8px auto}
+.err{color:#b3261e;font-weight:600;margin-top:12px;min-height:1.4em}
+
+/* cart bar + modal */
+.bar{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);background:var(--cocoa);color:#fff;border-radius:50px;padding:12px 14px 12px 26px;display:flex;gap:18px;align-items:center;z-index:20;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:transform .45s cubic-bezier(.2,.9,.3,1.2);font-weight:800;white-space:nowrap}
+.bar.show{transform:translate(-50%,0)}
+.bar a{background:var(--blush);color:var(--cocoa);padding:10px 20px;border-radius:50px;text-decoration:none}
+.modal{position:fixed;inset:0;background:rgba(74,36,21,.6);display:none;place-items:center;z-index:30;padding:20px}
+.modal.show{display:grid}
+.modal>div{background:var(--cream);border-radius:34px;padding:38px;max-width:440px;text-align:center;animation:pop2 .5s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes pop2{from{opacity:0;transform:scale(.7)}}
+.modal h2{font-size:2.4rem}
+footer{text-align:center;padding:50px 20px 110px;background:var(--cocoa);color:var(--cream)}
+footer .script{color:var(--blush);font-size:2rem}
+footer a{margin:0 8px;color:var(--butter)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hero h1 span,.tag,.by{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <span class="float" data-s=".08" style="top:14%;left:9%">🌻</span>
+  <span class="float" data-s="-.12" style="top:22%;right:10%">💗</span>
+  <span class="float" data-s=".15" style="bottom:20%;left:14%">🎀</span>
+  <span class="float" data-s="-.07" style="bottom:14%;right:12%">🌸</span>
+  <div>
+    <h1 class="script"><span>Cozy</span><span>Corner</span></h1>
+    <p class="tag">Little things. Big happiness ♡</p>
+    <p class="by">by Ananyaa &amp; Shamya</p>
+    <a class="btn" href="#menu">See our menu</a>
+  </div>
+</header>
+
+<section id="about"><div class="wrap">
+  <h2 class="sec-title rv">Visit our stall</h2>
+  <p class="sub rv">Handmade goodies, cute gifts, positive affirmations &amp; more.</p>
+  <div class="info">
+    <div class="pill rv l"><h3>Find us</h3><p>Manipal Hospital,<br>Whitefield, Bengaluru</p></div>
+    <div class="pill rv"><h3>Timings</h3><p>10 AM onwards</p></div>
+    <div class="pill rv r"><h3>Say hi</h3><p><a href="https://instagram.com/cozy__corner11.11" target="_blank" rel="noopener">@cozy__corner11.11</a><br>WhatsApp <a href="https://wa.me/919663895448" target="_blank" rel="noopener">9663895448</a></p></div>
+  </div>
+</div></section>
+
+<section id="menu" style="background:#fff9f1"><div class="wrap">
+  <h2 class="sec-title rv">Stall menu</h2>
+  <p class="sub rv">Tap + to add things to your order.</p>
+  <div id="menuRoot"></div>
+</div></section>
+
+<section class="checkout" id="order"><div class="wrap">
+  <h2 class="sec-title rv">Place your order</h2>
+  <p class="sub rv">Fill in your details, pay by UPI and we'll confirm on WhatsApp.</p>
+  <form class="panel rv" id="form" novalidate>
+    <div>
+      <label for="name">Your name</label>
+      <input id="name" autocomplete="name" placeholder="e.g. Priya Sharma" required>
+      <label for="mobile">Mobile number</label>
+      <input id="mobile" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="10-digit number" required>
+      <label for="map">Location link (OpenStreetMap)</label>
+      <input id="map" type="url" placeholder="https://www.openstreetmap.org/..." required>
+      <div class="btns">
+        <button type="button" class="btn alt" id="geo">📍 Use my location</button>
+        <a class="btn alt" href="https://www.openstreetmap.org/" target="_blank" rel="noopener">🗺️ Open map</a>
+      </div>
+      <p class="hint">On OpenStreetMap, right-click your spot → "Show address", or tap Share → copy the link and paste it here.</p>
+      <label for="addr">Flat / landmark (optional)</label>
+      <textarea id="addr" placeholder="Block, floor, ward, landmark…"></textarea>
+    </div>
+    <div>
+      <ul class="sum" id="sum"></ul>
+      <div class="qr">
+        <strong>Pay by UPI</strong>
+        <!-- Replace images/payment-qr.png with your real QR code -->
+        <img id="qrImg" src="images/payment-qr.png" alt="Payment QR code" onerror="this.onerror=null;this.src='https://placehold.co/380x380/FFFFFF/6B3420?text=Dummy+QR'">
+        <small>Scan, pay the total, then enter the UPI reference below.</small>
+      </div>
+      <label for="txn">UPI transaction / reference ID</label>
+      <input id="txn" placeholder="12-digit reference number" required>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn" id="submit" type="submit" style="width:100%">Place order</button>
+    </div>
+  </form>
+</div></section>
+
+<footer>
+  <p class="script">Let's spread positivity together ♡</p>
+  <p style="margin-top:10px"><a href="https://instagram.com/cozy__corner11.11" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/919663895448" target="_blank" rel="noopener">WhatsApp</a></p>
+</footer>
+
+<div class="bar" id="bar"><span id="barTxt"></span><a href="#order">Checkout</a></div>
+<div class="modal" id="ok" role="dialog" aria-modal="true"><div>
+  <h2>Order placed! 🎀</h2>
+  <p style="margin:12px 0 4px">Thank you, <b id="okName"></b>. We've emailed your order details to the Cozy Corner team and will confirm on WhatsApp shortly.</p>
+  <button class="btn" onclick="location.reload()">Done</button>
+</div></div>
+
+<script>
+/* ====== SETTINGS ====== */
+const EMAILS = { to: "himanshupdev@gmail.com", cc: "ananaaru2014@gmail.com" };
+// Emails are sent with FormSubmit.co (free, no backend). See README note: the very first
+// order triggers an activation email to the "to" address — click "Activate" once.
+
+/* ====== MENU DATA — set img:"images/xyz.jpg" to replace a dummy picture ====== */
+const MENU = [
+ {cat:"Flowers",items:[["Lily Flowers",199],["Sunflowers",229],["Dual Colour Lilies",229]]},
+ {cat:"Keychains / Bag Charms",items:[["Dual Mini Lily Keychains",99],["Mini Sunflower Keychain",99],["Affirmation Keychains",79],["Evil Eye Keychain – Small",59],["Evil Eye Keychain – Medium",79],["Evil Eye Keychain – Large",99]]},
+ {cat:"Fridge Magnets",items:[["Spiderman",129],["Dog Theme",111],["Cat Theme",111],["Coffee",99],["Avengers",129],["Marvel",129],["Evil Eye",111]]},
+ {cat:"Little Treats",items:[["Calendar 2026",99],["Bookmark",49],["Mini Clips",49],["Mystery Gift",49,"Comes with a free affirmation note"]]},
+ {cat:"Christmas Trees 🎄",items:[["Christmas Tree – Medium",249],["Christmas Tree – Big",299]]}
+];
+const PALETTE=["F8CFD4","EFE9B8","FBE3C8","E3EFD9"];
+let n=0;
+const items=[];
+MENU.forEach(c=>c.items=c.items.map(([name,price,note])=>{
+  const it={id:n++,name,price,note,qty:0,
+    img:`https://placehold.co/480x360/${PALETTE[n%4]}/6B3420?text=${encodeURIComponent(name.split(" – ")[0])}`};
+  items.push(it);return it;}));
+
+const $=s=>document.querySelector(s);
+const rupee=v=>"₹"+v.toLocaleString("en-IN");
+
+/* ====== render menu ====== */
+$("#menuRoot").innerHTML=MENU.map(c=>`
+ <div class="cat rv"><h3>${c.cat}</h3>
+ <div class="grid">${c.items.map(i=>`
+  <article class="card">
+   <div class="ph"><img loading="lazy" src="${i.img}" alt="${i.name}"></div>
+   <div class="b"><div><h4>${i.name}</h4>${i.note?`<small>${i.note}</small>`:""}</div>
+    <div class="row"><span class="price">${rupee(i.price)}</span>
+     <div class="qty"><button type="button" aria-label="Remove one ${i.name}" data-d="-1" data-id="${i.id}">−</button><span id="q${i.id}">0</span><button type="button" aria-label="Add one ${i.name}" data-d="1" data-id="${i.id}">+</button></div>
+    </div></div></article>`).join("")}</div></div>`).join("");
+
+$("#menuRoot").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  const it=items[b.dataset.id];it.qty=Math.max(0,it.qty+ +b.dataset.d);
+  $("#q"+it.id).textContent=it.qty;update();
+});
+
+const total=()=>items.reduce((s,i)=>s+i.qty*i.price,0);
+const count=()=>items.reduce((s,i)=>s+i.qty,0);
+function update(){
+  const chosen=items.filter(i=>i.qty);
+  $("#sum").innerHTML=chosen.length
+    ?chosen.map(i=>`<li><span>${i.qty} × ${i.name}</span><span>${rupee(i.qty*i.price)}</span></li>`).join("")+`<li class="tot"><span>Total</span><span>${rupee(total())}</span></li>`
+    :`<li class="empty" style="border:0;display:block">Your cart is empty. Add something from the menu ☝️</li>`;
+  $("#barTxt").textContent=`${count()} item${count()>1?"s":""} · ${rupee(total())}`;
+  $("#bar").classList.toggle("show",count()>0);
+}
+update();
+
+/* ====== location ====== */
+$("#geo").onclick=()=>{
+  if(!navigator.geolocation){$("#err").textContent="Location isn't available in this browser. Paste an OpenStreetMap link instead.";return}
+  $("#geo").textContent="Finding you…";
+  navigator.geolocation.getCurrentPosition(p=>{
+    const a=p.coords.latitude.toFixed(6),b=p.coords.longitude.toFixed(6);
+    $("#map").value=`https://www.openstreetmap.org/?mlat=${a}&mlon=${b}#map=18/${a}/${b}`;
+    $("#geo").textContent="📍 Location added ✓";$("#err").textContent="";
+  },()=>{$("#geo").textContent="📍 Use my location";$("#err").textContent="Couldn't get your location. Allow location access or paste an OpenStreetMap link."},{enableHighAccuracy:true,timeout:12000});
+};
+
+/* ====== submit ====== */
+$("#form").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const err=m=>($("#err").textContent=m,false);
+  const name=$("#name").value.trim(),mobile=$("#mobile").value.trim(),map=$("#map").value.trim(),txn=$("#txn").value.trim();
+  if(!count())return err("Add at least one item from the menu.");
+  if(name.length<2)return err("Enter your name.");
+  if(!/^[6-9]\d{9}$/.test(mobile))return err("Enter a valid 10-digit mobile number.");
+  if(!/^https?:\/\/.*(openstreetmap\.org|osm\.org)/i.test(map))return err("Paste an OpenStreetMap link, or tap “Use my location”.");
+  if(txn.length<6)return err("Enter the UPI reference ID after paying.");
+  err("");
+  const lines=items.filter(i=>i.qty).map(i=>`${i.qty} x ${i.name} = ${rupee(i.qty*i.price)}`).join("\n");
+  const btn=$("#submit");btn.disabled=true;btn.textContent="Sending your order…";
+  try{
+    const r=await fetch("https://formsubmit.co/ajax/"+EMAILS.to,{method:"POST",
+      headers:{"Content-Type":"application/json",Accept:"application/json"},
+      body:JSON.stringify({
+        _subject:`New Cozy Corner order from ${name} – ${rupee(total())}`,
+        _cc:EMAILS.cc,_template:"table",_captcha:"false",
+        Name:name,Mobile:mobile,"Location link":map,"Flat / landmark":$("#addr").value.trim()||"-",
+        Items:lines,Total:rupee(total()),"UPI reference":txn,"Placed at":new Date().toLocaleString("en-IN")})});
+    const d=await r.json();
+    if(!r.ok||d.success==="false")throw new Error(d.message||"failed");
+    $("#okName").textContent=name;$("#ok").classList.add("show");
+  }catch(x){
+    err("Couldn't send the order. Check your connection and try again, or WhatsApp us on 9663895448.");
+    btn.disabled=false;btn.textContent="Place order";
+  }
+});
+
+/* ====== scroll animations ====== */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+const fl=[...document.querySelectorAll(".float")];
+addEventListener("scroll",()=>{const y=scrollY;fl.forEach(f=>f.style.transform=`translateY(${y*f.dataset.s}px) rotate(${y*.05}deg)`)},{passive:true});
+</script>
+</body>
+</html>
