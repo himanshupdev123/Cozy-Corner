@@ -85,8 +85,8 @@ textarea{resize:vertical;min-height:70px}
 .sum li{list-style:none;display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed #e2c9ba;gap:10px}
 .sum .tot{font-size:1.5rem;font-weight:800;color:var(--cocoa);border:0;padding-top:12px}
 .empty{opacity:.7;text-align:center;padding:8px}
-.qr{text-align:center;background:var(--butter);border-radius:22px;padding:18px}
-.qr img{width:190px;height:190px;border-radius:14px;background:#fff;padding:8px;display:block;margin:8px auto}
+.note{background:var(--butter);border-radius:22px;padding:18px 20px}
+.note p{margin-top:6px;font-size:.95rem}
 .err{color:#b3261e;font-weight:600;margin-top:12px;min-height:1.4em}
 
 /* cart bar + modal */
@@ -102,6 +102,14 @@ footer{text-align:center;padding:50px 20px 110px;background:var(--cocoa);color:v
 footer .script{color:var(--blush);font-size:2rem}
 footer a{margin:0 8px;color:var(--butter)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hero h1 span,.tag,.by{opacity:1;transform:none}html{scroll-behavior:auto}}
+[hidden]{display:none!important}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.seg button{font:700 .9rem Nunito;border:2px solid #efd9cf;background:var(--cream);color:var(--cocoa);padding:8px 14px;border-radius:50px;cursor:pointer}
+.seg button.on{background:var(--cocoa);color:#fff;border-color:var(--cocoa)}
+.res{list-style:none;padding:0;margin-top:10px}
+.res button{display:block;width:100%;text-align:left;font:inherit;font-size:.92rem;background:var(--cream);border:2px solid #efd9cf;border-radius:14px;padding:10px 12px;margin-bottom:6px;cursor:pointer}
+.res button:hover{border-color:var(--caramel)}
+.picked{margin-top:12px;background:var(--butter);border-radius:16px;padding:12px 14px;font-size:.95rem}
 </style>
 </head>
 <body>
@@ -137,33 +145,43 @@ footer a{margin:0 8px;color:var(--butter)}
 
 <section class="checkout" id="order"><div class="wrap">
   <h2 class="sec-title rv">Place your order</h2>
-  <p class="sub rv">Fill in your details, pay by UPI and we'll confirm on WhatsApp.</p>
+  <p class="sub rv">Send us your order. We'll WhatsApp you the delivery charge and payment details.</p>
   <form class="panel rv" id="form" novalidate>
     <div>
       <label for="name">Your name</label>
       <input id="name" autocomplete="name" placeholder="e.g. Priya Sharma" required>
-      <label for="mobile">Mobile number</label>
-      <input id="mobile" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="10-digit number" required>
-      <label for="map">Location link (OpenStreetMap)</label>
-      <input id="map" type="url" placeholder="https://www.openstreetmap.org/..." required>
-      <div class="btns">
-        <button type="button" class="btn alt" id="geo">📍 Use my location</button>
-        <a class="btn alt" href="https://www.openstreetmap.org/" target="_blank" rel="noopener">🗺️ Open map</a>
+      <label for="mobile">Mobile / WhatsApp number</label>
+      <input id="mobile" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="10-digit WhatsApp number" required>
+      <label>Delivery location</label>
+      <div class="seg">
+        <button type="button" class="on" data-m="g">Google Maps link</button>
+        <button type="button" data-m="s">Search address</button>
+        <button type="button" data-m="c">My location</button>
       </div>
-      <p class="hint">On OpenStreetMap, right-click your spot → "Show address", or tap Share → copy the link and paste it here.</p>
+      <div id="m-g">
+        <input id="glink" placeholder="Paste link, e.g. maps.app.goo.gl/…">
+        <div class="btns"><button type="button" class="btn alt" id="gbtn">Find address</button></div>
+        <p class="hint">In Google Maps: tap your pin → Share → Copy link.</p>
+      </div>
+      <div id="m-s" hidden>
+        <input id="qaddr" placeholder="Area, street or landmark, city">
+        <div class="btns"><button type="button" class="btn alt" id="sbtn">Search</button></div>
+        <ul class="res" id="res"></ul>
+      </div>
+      <div id="m-c" hidden>
+        <div class="btns"><button type="button" class="btn alt" id="geo">📍 Use my location</button></div>
+      </div>
+      <div class="picked" id="picked" hidden></div>
+      <input type="hidden" id="map">
       <label for="addr">Flat / landmark (optional)</label>
       <textarea id="addr" placeholder="Block, floor, ward, landmark…"></textarea>
     </div>
     <div>
       <ul class="sum" id="sum"></ul>
-      <div class="qr">
-        <strong>Pay by UPI</strong>
-        <!-- Replace images/payment-qr.png with your real QR code -->
-        <img id="qrImg" src="images/payment-qr.png" alt="Payment QR code" onerror="this.onerror=null;this.src='https://placehold.co/380x380/FFFFFF/6B3420?text=Dummy+QR'">
-        <small>Scan, pay the total, then enter the UPI reference below.</small>
+      <div class="note">
+        <strong>Good to know</strong>
+        <p>The total above is for your items only and <b>does not include delivery charges</b>. After you place the order, our team will WhatsApp you the final amount with delivery and the payment details. We dispatch once payment is confirmed.</p>
       </div>
-      <label for="txn">UPI transaction / reference ID</label>
-      <input id="txn" placeholder="12-digit reference number" required>
       <p class="err" id="err" role="alert"></p>
       <button class="btn" id="submit" type="submit" style="width:100%">Place order</button>
     </div>
@@ -177,15 +195,15 @@ footer a{margin:0 8px;color:var(--butter)}
 
 <div class="bar" id="bar"><span id="barTxt"></span><a href="#order">Checkout</a></div>
 <div class="modal" id="ok" role="dialog" aria-modal="true"><div>
-  <h2>Order placed! 🎀</h2>
-  <p style="margin:12px 0 4px">Thank you, <b id="okName"></b>. We've emailed your order details to the Cozy Corner team and will confirm on WhatsApp shortly.</p>
+  <h2>Order received! 🎀</h2>
+  <p style="margin:12px 0 4px">Thank you, <b id="okName"></b>. Our team will WhatsApp you on <b id="okNum"></b> with the delivery charge and payment details.</p>
   <button class="btn" onclick="location.reload()">Done</button>
 </div></div>
 
 <script>
 /* ====== SETTINGS ====== */
 // Paste your Google Apps Script web-app URL here (see setup steps). Orders are emailed through your Gmail.
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwsDO-jsB7GF_lM9LfH9QUi_YCE90uU7K77v91qN6dF6KyG_9Mv8SqYgPY3Ppdibx5qNA/exec";
+const SCRIPT_URL = "PASTE_YOUR_APPS_SCRIPT_URL_HERE";
 
 /* ====== MENU DATA — set img:"images/xyz.jpg" to replace a dummy picture ====== */
 const MENU = [
@@ -228,7 +246,7 @@ const count=()=>items.reduce((s,i)=>s+i.qty,0);
 function update(){
   const chosen=items.filter(i=>i.qty);
   $("#sum").innerHTML=chosen.length
-    ?chosen.map(i=>`<li><span>${i.qty} × ${i.name}</span><span>${rupee(i.qty*i.price)}</span></li>`).join("")+`<li class="tot"><span>Total</span><span>${rupee(total())}</span></li>`
+    ?chosen.map(i=>`<li><span>${i.qty} × ${i.name}</span><span>${rupee(i.qty*i.price)}</span></li>`).join("")+`<li class="tot"><span>Items total</span><span>${rupee(total())}</span></li><li style="border:0;font-size:.85rem;opacity:.75;display:block">Delivery charges are not included. We'll confirm them on WhatsApp.</li>`
     :`<li class="empty" style="border:0;display:block">Your cart is empty. Add something from the menu ☝️</li>`;
   $("#barTxt").textContent=`${count()} item${count()>1?"s":""} · ${rupee(total())}`;
   $("#bar").classList.toggle("show",count()>0);
@@ -236,35 +254,76 @@ function update(){
 update();
 
 /* ====== location ====== */
-$("#geo").onclick=()=>{
-  if(!navigator.geolocation){$("#err").textContent="Location isn't available in this browser. Paste an OpenStreetMap link instead.";return}
-  $("#geo").textContent="Finding you…";
-  navigator.geolocation.getCurrentPosition(p=>{
-    const a=p.coords.latitude.toFixed(6),b=p.coords.longitude.toFixed(6);
-    $("#map").value=`https://www.openstreetmap.org/?mlat=${a}&mlon=${b}#map=18/${a}/${b}`;
-    $("#geo").textContent="📍 Location added ✓";$("#err").textContent="";
-  },()=>{$("#geo").textContent="📍 Use my location";$("#err").textContent="Couldn't get your location. Allow location access or paste an OpenStreetMap link."},{enableHighAccuracy:true,timeout:12000});
-};
+let LOC=null,GLINK="";
+const setErr=m=>$("#err").textContent=m;
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function setLoc(lat,lng,address){
+  lat=+lat;lng=+lng;LOC={lat,lng,address};
+  const link=`https://www.openstreetmap.org/?mlat=${lat.toFixed(6)}&mlon=${lng.toFixed(6)}#map=18/${lat.toFixed(6)}/${lng.toFixed(6)}`;
+  $("#map").value=link;setErr("");
+  const p=$("#picked");p.hidden=false;
+  p.innerHTML=`<b>📍 Delivering to</b><br>${esc(address)}<br><a href="${link}" target="_blank" rel="noopener">Check on map</a> · <small>Wrong spot? Pick again above.</small>`;
+}
+document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".seg button").forEach(x=>x.classList.toggle("on",x===b));
+  ["g","s","c"].forEach(k=>$("#m-"+k).hidden=k!==b.dataset.m);
+});
+const busy=(btn,t,fn)=>async()=>{const o=btn.textContent;btn.disabled=true;btn.textContent=t;try{await fn()}finally{btn.disabled=false;btn.textContent=o}};
+
+// 1) Google Maps link -> Apps Script resolves it
+$("#gbtn").onclick=busy($("#gbtn"),"Finding…",async()=>{
+  const v=$("#glink").value.trim();
+  if(!v)return setErr("Paste a Google Maps link first.");
+  if(SCRIPT_URL.startsWith("PASTE"))return setErr("Link lookup isn't connected yet. Use “Search address” instead.");
+  try{
+    const r=await fetch(SCRIPT_URL+"?url="+encodeURIComponent(v));
+    const d=await r.json();
+    if(d.error)throw new Error(d.error);
+    GLINK=v;setLoc(d.lat,d.lng,d.address||d.name||"Pinned location");
+  }catch(x){setErr(x instanceof TypeError?"Couldn't reach the link lookup. Try “Search address” instead.":x.message)}
+});
+
+// 2) Type an address -> OpenStreetMap search
+$("#sbtn").onclick=busy($("#sbtn"),"Searching…",async()=>{
+  const q=$("#qaddr").value.trim();
+  if(q.length<3)return setErr("Type an area, street or landmark to search.");
+  try{
+    const r=await fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&countrycodes=in&q="+encodeURIComponent(q));
+    const a=await r.json();
+    $("#res").innerHTML=a.length?a.map((o,i)=>`<li><button type="button" data-i="${i}">${esc(o.display_name)}</button></li>`).join(""):"<li class='hint'>No match. Add the city or a nearby landmark.</li>";
+    $("#res").onclick=e=>{const b=e.target.closest("button");if(!b)return;const o=a[b.dataset.i];GLINK="";setLoc(o.lat,o.lon,o.display_name);$("#res").innerHTML=""};
+    setErr("");
+  }catch(x){setErr("Address search isn't reachable right now. Try the Google link option.")}
+});
+
+// 3) GPS
+$("#geo").onclick=busy($("#geo"),"Finding you…",()=>new Promise(done=>{
+  if(!navigator.geolocation){setErr("Location isn't available in this browser.");return done()}
+  navigator.geolocation.getCurrentPosition(async p=>{
+    const {latitude:a,longitude:b}=p.coords;let addr="Current location (GPS)";
+    try{const o=await(await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${a}&lon=${b}`)).json();if(o.display_name)addr=o.display_name}catch(_){}
+    GLINK="";setLoc(a,b,addr);done();
+  },()=>{setErr("Couldn't get your location. Allow location access or use another option.");done()},{enableHighAccuracy:true,timeout:12000});
+}));
 
 /* ====== submit ====== */
 $("#form").addEventListener("submit",async e=>{
   e.preventDefault();
   const err=m=>($("#err").textContent=m,false);
-  const name=$("#name").value.trim(),mobile=$("#mobile").value.trim(),map=$("#map").value.trim(),txn=$("#txn").value.trim();
+  const name=$("#name").value.trim(),mobile=$("#mobile").value.trim(),map=$("#map").value.trim();
   if(!count())return err("Add at least one item from the menu.");
   if(name.length<2)return err("Enter your name.");
   if(!/^[6-9]\d{9}$/.test(mobile))return err("Enter a valid 10-digit mobile number.");
-  if(!/^https?:\/\/.*(openstreetmap\.org|osm\.org)/i.test(map))return err("Paste an OpenStreetMap link, or tap “Use my location”.");
-  if(txn.length<6)return err("Enter the UPI reference ID after paying.");
+  if(!LOC)return err("Choose your delivery location using one of the three options.");
   err("");
   const lines=items.filter(i=>i.qty).map(i=>`${i.qty} x ${i.name} = ${rupee(i.qty*i.price)}`).join("\n");
   const btn=$("#submit");btn.disabled=true;btn.textContent="Sending your order…";
   try{
     if(SCRIPT_URL.startsWith("PASTE"))throw new Error("order emails are not connected yet.");
     await fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},
-      body:JSON.stringify({name,mobile,map,addr:$("#addr").value.trim(),items:lines,total:rupee(total()),txn,
+      body:JSON.stringify({name,mobile,map,address:LOC.address,gmap:GLINK,addr:$("#addr").value.trim(),items:lines,total:rupee(total()),
         placed:new Date().toLocaleString("en-IN")})});
-    $("#okName").textContent=name;$("#ok").classList.add("show");
+    $("#okName").textContent=name;$("#okNum").textContent=mobile;$("#ok").classList.add("show");
   }catch(x){
     console.error(x);
     err("Couldn't send the order: "+x.message+" You can also WhatsApp us on 9663895448.");
